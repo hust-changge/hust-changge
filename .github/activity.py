@@ -115,8 +115,8 @@ def render():
         frames.append(f"{100*i/steps:.4f}%{{transform:translate({16*x}px,{16*y}px)}}")
     frames.append(f"100%{{transform:translate({16*path[-1][0]}px,{16*path[-1][1]}px)}}")
     css = """
-    .paper{fill:#f5f7fa} text{font-family:Arial,sans-serif;fill:#15171c}
-    .label{font-size:16px;fill:#546071} .value{font-size:32px;font-weight:600}
+    .paper{fill:#f5f7fa} text{font-family:Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#15171c}
+    .label{font-size:26px;fill:#546071} .value{font-size:46px;font-weight:600}
     .d0{fill:#e2e7ef}.d1{fill:#91dce5}.d2{fill:#32baca}.d3{fill:#387bff}.d4{fill:#9257e6}
     .head{fill:#15171c}.eye{fill:white}.snake{display:none}
     @media(prefers-color-scheme:dark){
@@ -141,20 +141,29 @@ def render():
     tiles.append('<g class="snake"><rect class="head" x="-1" y="-1" width="15" height="15" rx="6"/>'
                  '<circle class="eye" cx="9" cy="4" r="1.4"/><circle class="eye" cx="9" cy="9" r="1.4"/></g>')
     labels = []
-    for x, label, value in [(left,"Contributions",total),(260,"Public repos",repos),(458,"Stars",stars)]:
-        labels.append(f'<text class="label" x="{x}" y="39">{label}</text><text class="value" x="{x}" y="79">{value}</text>')
+    for x, zh, en, value in [
+        (left, "近一年贡献", "Contributions", total),
+        (380, "公开仓库", "Public repos", repos),
+        (708, "获星总数", "Stars", stars),
+    ]:
+        labels.append(f'<text x="{x}" y="51" font-size="32" font-weight="600">{zh}</text>'
+                      f'<text class="label" x="{x}" y="86">{en}</text>'
+                      f'<text class="value" x="{x}" y="144">{value}</text>')
     langs = " · ".join(f"{name} {count}" for name, count in top)
-    labels.append(f'<text class="label" x="554" y="39">Top languages by repo</text>'
-                  f'<text x="554" y="76" font-size="18" font-weight="600">{escape(langs)}</text>')
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 270" role="img">
-    <title>{total} contributions, {repos} public repos, {stars} stars. {escape(langs)}</title>
+    size = min(29, 550 // max(1, sum(.32 if c in " ·il" else .65 for c in langs)))
+    labels.append(f'<text x="{left}" y="201" font-size="28">主要语言</text>'
+                  f'<text class="label" x="{left}" y="234">Top languages</text>'
+                  f'<text x="320" y="220" font-size="{size}" font-weight="600">{escape(langs)}</text>')
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img">
+    <title>贡献贪吃蛇 · 近一年贡献 {total} 次，公开仓库 {repos} 个，获星 {stars} 颗，主要语言 {escape(langs)}。 Contribution snake · {total} contributions, {repos} public repos, {stars} stars. Top languages {escape(langs)}</title>
     <style>{css}@media(prefers-reduced-motion:no-preference){{{''.join(motion)}}}</style>
-    <rect class="paper" width="960" height="270" rx="14"/>
+    <rect class="paper" width="960" height="460" rx="20"/>
     {''.join(labels)}
-    <svg x="{left}" y="100" width="{width}" height="116" overflow="hidden">
+    <svg x="{left}" y="265" width="{width}" height="116" overflow="hidden">
       <g transform="translate(0 2)">{''.join(tiles)}</g>
     </svg>
-    <text class="label" x="{left}" y="245">{start:%b %d, %Y} – {last:%b %d, %Y}</text>
+    <text x="{left}" y="428" font-size="27">贡献贪吃蛇 · Contribution snake</text>
+    <text class="label" x="{960-left}" text-anchor="end" y="428">{start} – {last}</text>
     </svg>"""
 
 

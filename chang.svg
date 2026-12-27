@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 224" role="img" aria-labelledby="name">
-  <title id="name">Chang Liu</title>
+  <title id="name">刘畅 · Chang Liu</title>
   <style>
     .paper { fill: #f5f7fa }
-    text { fill: #15171c; font: 600 90px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; letter-spacing: -3px; word-spacing: 5px }
+    text { fill: #15171c; font: 600 70px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; letter-spacing: -3px; word-spacing: 5px }
     @media (prefers-color-scheme: dark) {
       .paper { fill: #15191f }
       text { fill: #f5f7fa }
@@ -20,7 +20,7 @@
     </linearGradient>
   </defs>
   <rect class="paper" width="960" height="224" rx="30"/>
-  <text x="48" y="141">Chang Liu</text>
+  <text x="48" y="136">刘畅 · Chang Liu</text>
   <g transform="translate(144.08 25.76) scale(.77)">
   <g class="orbit" fill="none" stroke="url(#ink)" stroke-width="1.6" stroke-opacity=".72">
     <ellipse rx="39" ry="107" transform="translate(658.0 146.0) rotate(-46.3)"/>
