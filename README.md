@@ -23,6 +23,22 @@ Survive three minutes by combining spells and calling down lightning.
 从我写文章的编辑器到你阅读的页面，BigChang 都由它驱动。<br>
 The software behind BigChang, from the editor I write in to the pages you read.
 
+## 小游戏 · Mini games
+
+**[打开九款小游戏合集 · Play all nine games ↗](https://hust-changge.github.io/game-collection/)** · [合集源码 / Gallery source](https://github.com/hust-changge/game-collection)
+
+| 游戏 · Game | 试玩 · Play | 源码 · Source |
+| :--- | :---: | :---: |
+| 夜市牌局 | [试玩 ↗](https://hust-changge.github.io/night-market-cards/) | [源码](https://github.com/hust-changge/night-market-cards) |
+| 道友，借个雷 | [试玩 ↗](https://hust-changge.github.io/jiegelei/) | [源码](https://github.com/hust-changge/jiegelei) |
+| 浣熊突围 | [试玩 ↗](https://hust-changge.github.io/raccoon-breakout/) | [源码](https://github.com/hust-changge/raccoon-breakout) |
+| 喵王别眨眼 | [试玩 ↗](https://hust-changge.github.io/miao-watch/) | [源码](https://github.com/hust-changge/miao-watch) |
+| 汽水飞车 | [试玩 ↗](https://hust-changge.github.io/soda-rush/) | [源码](https://github.com/hust-changge/soda-rush) |
+| 雾林余火 | [试玩 ↗](https://hust-changge.github.io/wulin-yuhuo/) | [源码](https://github.com/hust-changge/wulin-yuhuo) |
+| 这也能抓？！无尽星海 | [试玩 ↗](https://hust-changge.github.io/star-claw-endless/) | [源码](https://github.com/hust-changge/star-claw-endless) |
+| 挪挪果汁铺 | [试玩 ↗](https://hust-changge.github.io/nuonuo-juice/) | [源码](https://github.com/hust-changge/nuonuo-juice) |
+| 猫睡床，我睡哪？ | [试玩 ↗](https://hust-changge.github.io/cat-bed/) | [源码](https://github.com/hust-changge/cat-bed) |
+
 ## GitHub 动态 · GitHub activity
 
 <img src="https://raw.githubusercontent.com/hust-changge/hust-changge/activity/activity.svg?v=2" width="100%" alt="贪吃蛇逐格吃掉近一年的贡献，附公开仓库数、获星数和主要语言。 A snake eats the past year’s contribution squares alongside public repo, star and language counts.">
