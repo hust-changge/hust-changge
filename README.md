@@ -17,3 +17,9 @@ Survive three minutes by combining spells and calling down lightning.
 
 **[lcblog](https://github.com/hust-changge/lcblog)** · Vue, TypeScript & Spring Boot  
 The software behind BigChang, from the editor I write in to the pages you read.
+
+## GitHub activity
+
+<img src="https://raw.githubusercontent.com/hust-changge/hust-changge/activity/activity.svg" width="100%" alt="A snake eats the past year’s contribution squares, with public repository, star and language counts above.">
+
+[Updated daily](https://github.com/hust-changge/hust-changge/actions/workflows/profile.yml) · Contributions follow GitHub’s public calendar. Stars are summed across public repos I own. Languages count repos by primary language.
