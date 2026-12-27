@@ -3,6 +3,7 @@ from collections import Counter
 from datetime import date, datetime, timezone
 from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path
 import re
 from urllib.request import Request, urlopen
@@ -14,6 +15,8 @@ USER = "hust-changge"
 
 def read(url):
     request = Request(url, headers={"User-Agent": "public-profile-calendar"})
+    if url.startswith("https://api.github.com/") and os.getenv("GH_TOKEN"):
+        request.add_unredirected_header("Authorization", "Bearer " + os.environ["GH_TOKEN"])
     with urlopen(request, timeout=30) as response:
         return response.read().decode()
 

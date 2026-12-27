@@ -13,6 +13,8 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Read public data and render
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 .github/activity.py
       - name: Publish only the SVG
         run: |
