@@ -1,0 +1,31 @@
+name: Profile activity
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 1 * * *'
+permissions:
+  contents: write
+concurrency: profile-activity
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Read public data and render
+        run: python3 .github/activity.py
+      - name: Publish only the SVG
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin '+refs/heads/*:refs/remotes/origin/*' --depth=1
+          git read-tree --empty
+          git add activity.svg
+          tree=$(git write-tree)
+          parent=()
+          if git rev-parse --verify -q origin/activity; then
+            if [[ "$tree" == "$(git rev-parse origin/activity^{tree})" ]]; then exit 0; fi
+            parent=(-p origin/activity)
+          fi
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m 'Refresh public activity')
+          git push origin "$commit:refs/heads/activity"
